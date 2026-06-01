@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>メールアドレス判定</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>メールアドレス判定</h1>
+    <p class="lead">入力された文字列がメールアドレスとして妥当かを検証します。</p>
+
+    <p id="load-error" class="load-error hidden" role="alert"></p>
+
+    <!-- 判定ステータス（常時表示） -->
+    <div id="status-banner" class="status-banner status-banner--idle" role="status" aria-live="polite">
+      <span class="status-banner__icon" aria-hidden="true">?</span>
+      <div class="status-banner__text">
+        <strong id="status-label">未判定</strong>
+        <span id="status-hint">メールアドレスを入力してください</span>
+      </div>
+    </div>
+
+    <form id="form" novalidate>
+      <label for="email">メールアドレス</label>
+      <input
+        id="email"
+        name="email"
+        type="text"
+        autocomplete="email"
+        placeholder="example@example.com"
+        aria-describedby="result"
+      >
+      <fieldset class="options">
+        <legend>オプション</legend>
+        <label>
+          <input type="checkbox" id="opt-display-name">
+          表示名付きを許可（例: 山田 &lt;yamada@example.com&gt;）
+        </label>
+        <label>
+          <input type="checkbox" id="opt-ip">
+          IP ドメインを許可（例: user@[192.0.2.1]）
+        </label>
+        <label>
+          <input type="checkbox" id="opt-no-tld" checked>
+          トップレベルドメイン必須（.com など）
+        </label>
+      </fieldset>
+      <button type="submit">判定する</button>
+    </form>
+
+    <!-- 判定結果の詳細 -->
+    <section id="result" class="result-panel result-panel--idle" aria-live="polite">
+      <h2 class="result-panel__heading">判定結果</h2>
+      <dl class="result-details">
+        <div class="result-row">
+          <dt>判定</dt>
+          <dd id="detail-verdict">—</dd>
+        </div>
+        <div class="result-row">
+          <dt>メッセージ</dt>
+          <dd id="detail-message">入力を待っています</dd>
+        </div>
+        <div class="result-row">
+          <dt>入力値</dt>
+          <dd id="detail-input" class="mono">—</dd>
+        </div>
+        <div class="result-row result-row--optional" id="row-normalized">
+          <dt>正規化後</dt>
+          <dd id="detail-normalized" class="mono">—</dd>
+        </div>
+        <div class="result-row result-row--optional" id="row-parts">
+          <dt>分解</dt>
+          <dd id="detail-parts">—</dd>
+        </div>
+        <div class="result-row">
+          <dt>コード</dt>
+          <dd id="detail-code" class="mono">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="samples">
+      <h2>サンプル</h2>
+      <ul id="sample-list"></ul>
+    </section>
+  </main>
+
+  <!-- ES モジュール不要（file:// でも動作） -->
+  <script src="email-validator-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
